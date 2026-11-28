@@ -412,6 +412,7 @@ def tail(faq=False):
     if faq:
         s += '<script src="js/faq.js" defer></script>\n'
     s += '<script>document.getElementById("cs-year").textContent = new Date().getFullYear();</script>\n'
+    s += '<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b0b5fec6ad94fb81fe28a5d"></script>\n'
     return s + '</body>\n</html>\n'
 
 def page(path, title, desc, css, body, faq=False):
@@ -1411,7 +1412,7 @@ for (const item of faqItems) {
 
 
 # ---------------------------------------------------------------- legal pages
-LEGAL_UPDATED = 'November 24, 2026'
+LEGAL_UPDATED = 'November 28, 2026'
 LEGAL_SECTIONS = [
     ('hero/hero-493-centered-band-line-eyebrow', '493', []),
 ]
@@ -1435,9 +1436,10 @@ PRIVACY_BODY = hero_493('Legal', 'Privacy Policy', f'How Critchfield Systems col
         <p>Critchfield Systems, LLC (&ldquo;we,&rdquo; &ldquo;us&rdquo; or &ldquo;our&rdquo;) is a web design business based in Lexington, Kentucky. We build and host websites for small businesses and serve customers across the United States remotely. This policy explains what information we collect when you visit <a href="{SITE}">critchfieldsystems.com</a> or contact us, and how we use it. Questions? Call or text <a href="{TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 
         <h2>Information we collect</h2>
-        <p><strong>Information you give us.</strong> This website does not have a sign-up or contact form. We receive information when you call, text or email us, and when you become a customer. That can include:</p>
+        <p><strong>Information you give us.</strong> We receive information when you use our website chat widget, call, text or email us, and when you become a customer. That can include:</p>
         <ul>
             <li>Your name, phone number and email address</li>
+            <li>Your text messaging consent choices</li>
             <li>Your business name, services, service area and hours</li>
             <li>Photos, logos, videos and text you send us to put on your website</li>
             <li>The content of your messages, and billing details needed to charge you for your plan</li>
@@ -1460,18 +1462,21 @@ PRIVACY_BODY = hero_493('Legal', 'Privacy Policy', f'How Critchfield Systems col
             <li><strong>Cloudflare</strong> hosts this website and provides Cloudflare Web Analytics for basic traffic statistics. Cloudflare describes Web Analytics as privacy-focused, and it does not use cookies to track visitors. Cloudflare also processes visitor IP addresses as part of delivering and securing the site. See the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy Policy</a>.</li>
             <li><strong>Microsoft Clarity</strong> is a free analytics tool that records how visitors use this website, including session replays and heatmaps. Clarity uses cookies and similar technologies to recognize a visit across pages, and it masks sensitive content by default. Microsoft receives and processes this data under the <a href="https://privacy.microsoft.com/en-us/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a> and the <a href="https://clarity.microsoft.com/terms" target="_blank" rel="noopener">Clarity terms</a>.</li>
             <li><strong>Meta Pixel</strong> (Meta, the company behind Facebook and Instagram) helps us measure the results of our ads and show them to people who may be interested. The pixel sets cookies and sends information about your visit to Meta, such as the pages you view and actions you take, along with your IP address and browser and device information. Meta uses this information under its own policies, including the <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta Privacy Policy</a>. You can manage how Meta uses your activity for ads in your <a href="https://www.facebook.com/adpreferences/" target="_blank" rel="noopener">Meta ad preferences</a>.</li>
+            <li><strong>HighLevel (LeadConnector)</strong> provides the chat widget on this website and helps us manage messages and contacts. When you use the widget, it receives the information you enter and may receive technical information such as your IP address and browser type.</li>
             <li><strong>Google Fonts</strong> serves the typeface used on this website. When a page loads, your browser requests the font from Google, which means Google receives your IP address. See the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
         </ul>
         <p>You can limit cookies and tracking through your browser settings, a content blocker or a privacy-focused browser. Blocking these tools will not stop you from using the website.</p>
 
         <h2>Text messages</h2>
-        <p>If you text us, we use your phone number and message only to reply and to provide our services. We do not sell or share mobile phone numbers or text messaging opt-in information with third parties for their marketing or promotional purposes. If we ever send you recurring or automated text messages, we will first get your consent, tell you how often to expect messages, and you can reply STOP at any time to opt out or HELP for help. Message and data rates may apply.</p>
+        <p>If you text us or opt in through our website chat widget, we use your mobile number, messages and consent record to respond to you and provide our services.</p>
+        <p><strong>No mobile information will be shared with third parties/affiliates for marketing/promotional purposes.</strong> We may share information with subcontractors who support our services, such as customer service. All other sharing described in this policy excludes text messaging opt-in data and consent, which we will not share with any third parties.</p>
+        <p>Message frequency varies. Message and data rates may apply. Reply STOP to any message to opt out, or HELP for help. See the text messaging terms in our <a href="terms.html">Terms of Service</a>.</p>
 
         <h2>How we share information</h2>
         <p>We do not sell your personal information for money. We share it only with:</p>
         <ul>
             <li><strong>Service providers</strong> that help us run the business, such as hosting, analytics, payment processing, email and phone services. They may use the information only to provide services to us.</li>
-            <li><strong>Advertising and analytics providers</strong>, such as Meta, through the tools described above. These providers use the information under their own privacy policies.</li>
+            <li><strong>Advertising and analytics providers</strong>, such as Meta, through the tools described above. These providers use the information under their own privacy policies. They do not receive text messaging opt-in data or consent.</li>
             <li><strong>Legal and safety recipients</strong> when we believe disclosure is required by law, or necessary to protect our rights, our customers or others.</li>
             <li><strong>A successor</strong> if our business is sold or transferred, in which case this policy continues to apply to your information.</li>
         </ul>
@@ -1541,6 +1546,18 @@ TERMS_BODY = hero_493('Legal', 'Terms of Service', f'The terms that apply when y
 
         <h2>Acceptable use</h2>
         <p>You may not use the Service or this website to break the law, to infringe others&rsquo; rights, to send spam or malware, to publish deceptive or harmful content, or to interfere with the website&rsquo;s security or operation. We may remove content or suspend a site that violates these Terms or the law, and we will try to notify you when we do.</p>
+
+        <h2>Text messaging terms</h2>
+        <p>If you opt in through our website chat widget, Critchfield Systems, LLC may text you about your inquiry, your website project, scheduling and your account.</p>
+        <ul>
+            <li>Message frequency varies.</li>
+            <li>Message and data rates may apply.</li>
+            <li>Reply STOP to any message to opt out.</li>
+            <li>Reply HELP for help, or contact us at <a href="mailto:{EMAIL}">{EMAIL}</a> or <a href="{TEL}">{PHONE_DISPLAY}</a>.</li>
+            <li>Mobile carriers are not liable for delayed or undelivered messages.</li>
+            <li>Consent to receive text messages is not a condition of purchase.</li>
+        </ul>
+        <p>For how we handle your mobile information, see our <a href="privacy.html">Privacy Policy</a>.</p>
 
         <h2>Disclaimers</h2>
         <p>The website and the Service are provided &ldquo;as is&rdquo; and &ldquo;as available.&rdquo; To the fullest extent permitted by law, we disclaim all warranties, express or implied, including warranties of merchantability, fitness for a particular purpose and non-infringement. We do not guarantee any particular number of visitors, calls, search rankings or sales.</p>
