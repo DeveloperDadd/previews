@@ -413,7 +413,7 @@ def tail(faq=False):
     if faq:
         s += '<script src="js/faq.js" defer></script>\n'
     s += '<script>document.getElementById("cs-year").textContent = new Date().getFullYear();</script>\n'
-    s += '<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b0b5fec6ad94fb81fe28a5d"></script>\n'
+    s += '<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b0b704e6ad94fb81fe69edd"></script>\n'
     return s + '</body>\n</html>\n'
 
 def page(path, title, desc, css, body, faq=False):
