@@ -113,3 +113,11 @@
 	init.inertState();
 	init.eventListeners();
 })();
+
+// Meta Pixel: count clicks on any phone link as a Contact event
+document.addEventListener("click", (event) => {
+	const link = event.target.closest('a[href^="tel:"]');
+	if (link && typeof fbq === "function") {
+		fbq("track", "Contact");
+	}
+});

@@ -1400,6 +1400,15 @@ CONTACT_BODY = hero_493('Contact', "Call or Text. I'll Take It from There.",
 
 # ---------------------------------------------------------------- JS
 NAV_JS = open(os.path.join(COMP, 'nav/nav-757-light-single-row-bar/script.js')).read()
+CALL_TRACKING_JS = r"""
+// Meta Pixel: count clicks on any phone link as a Contact event
+document.addEventListener("click", (event) => {
+	const link = event.target.closest('a[href^="tel:"]');
+	if (link && typeof fbq === "function") {
+		fbq("track", "Contact");
+	}
+});
+"""
 FAQ_JS = """// components/sections/faq/*/script.js, plus aria-expanded for screen readers
 const faqItems = Array.from(document.querySelectorAll('.cs-faq-item'));
 for (const item of faqItems) {
@@ -1595,7 +1604,7 @@ write('css/home.css', page_css(HOME_SECTIONS, HOME_OVR))
 write('css/pricing.css', page_css(PRICING_SECTIONS, PRICING_OVR))
 write('css/about.css', page_css(ABOUT_SECTIONS, ABOUT_OVR))
 write('css/contact.css', page_css(CONTACT_SECTIONS, CONTACT_OVR))
-write('js/nav.js', NAV_JS)
+write('js/nav.js', NAV_JS + CALL_TRACKING_JS)
 write('js/faq.js', FAQ_JS)
 
 D = 'Critchfield Systems builds professional 5-page websites for small businesses for $99/month: hosting, SSL, unlimited small edits and a PageSpeed guarantee. Live in 48 hours, no contract.'
