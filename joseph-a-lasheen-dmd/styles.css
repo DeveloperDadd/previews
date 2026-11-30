@@ -2109,7 +2109,7 @@ body {
   }
 }
 
-/* ===== button/button3 (.cs-button-4 -> .call-now), recolored to the accent ===== */
+/* ===== button/button3 (.cs-button-4 -> .call-now), recoloured to the gold accent ===== */
 .call-now {
     text-align: center;
     font-size: 1rem;
@@ -2119,12 +2119,12 @@ body {
     min-width: 10.875rem;
     margin: 0;
     overflow: hidden;
-    color: #fff;
+    color: var(--onAccent);
     padding: 0 2.25rem;
     box-sizing: border-box;
-    background-color: var(--accentDark);
+    background-color: var(--accent);
     border-radius: 6px;
-    box-shadow: 0 6px 16px rgb(0 0 0 / .18);
+    box-shadow: 0 6px 16px rgb(0 21 64 / .28);
     display: inline-block;
     position: relative;
     z-index: 1;
@@ -2133,35 +2133,39 @@ body {
     content: '';
     width: 150%;
     height: 110%;
-    background: var(--accent);
+    background: var(--accentLight);
     opacity: 1;
     position: absolute;
     display: block;
     top: 50%;
-    left: -130%;
+    left: -175%;
     z-index: -2;
     transform: skew(45deg) translateY(-50%);
     transition: left .3s;
 }
-.call-now:hover:before { left: -20%; }
-.call-now:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.call-now:hover:before { left: -25%; }
+.call-now:hover { color: var(--onAccent); }
+.call-now:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 
-/* ===== Site overrides: palette, type, and preview chrome ===== */
+/* ===== Palette: 60 white / 30 Kentucky blue / 10 gold ===== */
 :root {
-    /* 60 - page and section backgrounds */
     --bg: #ffffff;
-    --bgTint: #f4f7f8;
-    /* 30 - structure: nav text, headings, cards, dark panels, footer */
-    --primary: #0f3d47;
-    --primaryLight: #17616f;
-    --secondary: #0f3d47;
-    --secondaryLight: #17616f;
-    --headerColor: #0f3d47;
-    --bodyTextColor: #3a4a4f;
-    --bodyTextColorWhite: #e6eef0;
-    /* 10 - accent: Call Now buttons and links only */
-    --accent: #c25e00;
-    --accentDark: #a85200;
+    --bgTint: #f2f5fb;
+    --primary: #0033a0;          /* Kentucky blue — sections, headings, cards */
+    --primaryLight: #1f52c9;
+    --secondary: #0033a0;
+    --secondaryLight: #1f52c9;
+    --headerColor: #0033a0;
+    --bodyTextColor: #3e4758;
+    --bodyTextColorWhite: #e7edfb;
+    --linkBlue: #1a4bbf;         /* toppers and body links */
+    --onBlueSoft: #a9c2f5;       /* toppers on a blue background */
+    --onBlueText: #dce6fa;       /* body text on a blue background */
+    --tile: #e8eefb;             /* icon tiles */
+    --hairline: #dce3f2;         /* card borders */
+    --accent: #ffb81c;           /* gold — buttons only */
+    --accentLight: #ffcb55;
+    --onAccent: #002b85;         /* text on gold */
 }
 
 body {
@@ -2170,38 +2174,43 @@ body {
     color: var(--bodyTextColor);
     -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, h4, .cs-title, .cs-h3, .cs-int-title { font-family: inherit; }
-.cs-topper, .cs-int-topper { color: var(--accent); }
+.cs-topper, .cs-int-topper { color: var(--linkBlue); }
 
-/* Small corners everywhere, no shadows except the Call Now button */
-.cs-item, .cs-card-group .cs-item, .cs-picture, .cs-faq-item, .cs-table,
+/* Small corners, and no shadow anywhere but the Call Now button */
+.cs-item, .cs-picture, .cs-faq-item, .cs-table,
 #services-1175 .cs-item, #why-choose-12 .cs-item, #reviews-1455 .cs-item,
 #steps-1674 .cs-item, #why-choose-1662 .cs-item { border-radius: 6px; }
 #services-1175 .cs-item, #why-choose-12 .cs-item, #reviews-1455 .cs-item,
 #steps-1674 .cs-item, #faq-1263 .cs-faq-item, #cta-2144 .cs-container,
 #why-choose-1662 .cs-item, .cs-picture, #banner-558 .cs-container { box-shadow: none; }
 
-/* No scroll fades, no hover lift — the Call Now hover is the only animation */
+/* The Call Now hover is the only animation on the page */
 *, *:before, *:after { animation: none !important; }
 .call-now:before { transition: left .3s !important; }
 #services-1175 .cs-item:hover, #why-choose-12 .cs-item:hover,
 #reviews-1455 .cs-item:hover, #steps-1674 .cs-item:hover { transform: none; box-shadow: none; }
 
-/* ---------- Preview notice bar ---------- */
+/* ===== Fixed header stack: preview bar + nav travel together ===== */
+.site-top { position: fixed; top: 0; left: 0; width: 100%; z-index: 10000; }
+#cs-navigation { position: relative; top: auto; left: auto; background-color: #fff; }
+@media only screen and (max-width: 1023.5px) { #cs-navigation { position: relative; } }
+@media only screen and (min-width: 64rem) { #cs-navigation { position: relative; } }
+body { padding-top: var(--topH, 6rem); }  /* script.js measures the stack */
+
 .preview-bar {
     background-color: var(--primary);
-    color: #e6eef0;
+    color: var(--onBlueText);
     font-size: 0.8125rem;
     line-height: 1.4;
     text-align: center;
     padding: 0.5rem 1rem;
     margin: 0;
-    position: relative;
-    z-index: 10001;
+}
+@media only screen and (max-width: 29.9rem) {
+    .preview-bar { font-size: 0.6875rem; padding: 0.4rem 0.75rem; }
 }
 
 /* ---------- Nav ---------- */
-#cs-navigation { background-color: #fff; }
 #cs-navigation .cs-logo-text {
     font-size: clamp(1rem, 2.4vw, 1.25rem);
     font-weight: 800;
@@ -2211,26 +2220,18 @@ h1, h2, h3, h4, .cs-title, .cs-h3, .cs-int-title { font-family: inherit; }
     letter-spacing: -0.01em;
     display: block;
 }
-#cs-navigation .cs-logo-text span { display: block; font-size: 0.75em; font-weight: 600; color: var(--bodyTextColor); letter-spacing: 0.04em; }
+#cs-navigation .cs-logo-text span { display: block; font-size: .75em; font-weight: 600; color: var(--bodyTextColor); letter-spacing: .04em; }
 #cs-navigation .cs-li-link { color: var(--primary); font-weight: 600; }
-#cs-navigation .cs-li-link:before { background-color: var(--accent); }
-#cs-navigation .cs-li-link.cs-active { color: var(--accent); }
+#cs-navigation .cs-li-link:before { background-color: var(--primary); }
+#cs-navigation .cs-li-link.cs-active { color: var(--linkBlue); }
 #cs-navigation .cs-toggle .cs-line { background-color: var(--primary); }
-
-/* Call Now stays outside the hamburger on phones */
 @media only screen and (max-width: 1023.5px) {
     #cs-navigation .cs-logo { width: auto; max-width: 52%; margin-right: auto; }
     #cs-navigation .call-now {
-        display: inline-block;
-        min-width: 0;
-        font-size: 0.875rem;
-        line-height: 2.5rem;
-        padding: 0 1rem;
-        margin-right: 0.75rem;
-        z-index: 10;
+        display: inline-block; min-width: 0; font-size: .875rem;
+        line-height: 2.5rem; padding: 0 1rem; margin-right: .75rem; z-index: 10;
     }
     #cs-navigation .cs-ul-wrapper { background-color: #fff; }
-    #cs-navigation .cs-li-link { color: var(--primary); }
 }
 @media only screen and (min-width: 64rem) {
     #cs-navigation .cs-logo { width: auto; max-width: 22rem; }
@@ -2238,97 +2239,86 @@ h1, h2, h3, h4, .cs-title, .cs-h3, .cs-int-title { font-family: inherit; }
 }
 
 /* ---------- Hero ---------- */
-#hero-1351 { background-color: var(--primary); }
+#hero-1351 {
+    background-color: var(--primary);
+    padding-top: clamp(3.5rem, 7vw, 6rem);
+    padding-bottom: clamp(5.5rem, 10vw, 9rem);
+}
 #hero-1351 .cs-background { background: none; }
 #hero-1351 .cs-background .cs-waves {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    position: absolute;
-    top: 0;
-    left: 0;
+    width: 100%; height: 100%; display: block; object-fit: cover;
+    position: absolute; top: 0; left: 0;
 }
-#hero-1351 .cs-title, #hero-1351 .cs-text { color: #fff; }
-#hero-1351 .cs-topper { color: #8fd0db; }
-#hero-1351 .cs-text { opacity: 1; color: #d7e6ea; }
-/* Keep the circle accents structural, not accent-coloured */
-#hero-1351 .cs-bubbles1:after, #hero-1351 .cs-bubbles2:after {
-    background: #17616f;
-    opacity: 0.45;
-}
-#hero-1351 .cs-bubbles1:before, #hero-1351 .cs-bubbles2:before { border-color: rgba(255,255,255,0.25); }
+#hero-1351 .cs-title { color: #fff; }
+#hero-1351 .cs-topper { color: var(--onBlueSoft); }
+#hero-1351 .cs-text { opacity: 1; color: var(--onBlueText); }
+#hero-1351 .cs-bubbles1:after, #hero-1351 .cs-bubbles2:after { background: var(--primaryLight); opacity: .5; }
+#hero-1351 .cs-bubbles1:before, #hero-1351 .cs-bubbles2:before { border-color: rgba(255,255,255,.22); }
 
-/* ---------- Page banner (interior pages) ---------- */
-#banner-558 { background-color: var(--primary); }
+/* ---------- Page banner ---------- */
+#banner-558 { background-color: var(--primary); padding-top: clamp(3rem, 6vw, 5rem); }
 #banner-558 .cs-int-title, #banner-558 .cs-link { color: #fff; }
-#banner-558 .cs-int-topper { color: #8fd0db; }
+#banner-558 .cs-int-topper { color: var(--onBlueSoft); }
+#banner-558 .cs-link { text-decoration: none; }
 #banner-558 .cs-link:hover, #banner-558 .cs-link.cs-active { color: #fff; opacity: .75; }
 
-/* ---------- Shared section bits ---------- */
-.section-tint { background-color: var(--bgTint); }
+/* ---------- Shared bits ---------- */
 .cs-icon-wrap {
-    width: 3.75rem;
-    height: 3.75rem;
-    background-color: #e4eef0;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--primary);
-    margin: 0 0 1.25rem 0;
+    width: 3.75rem; height: 3.75rem; background-color: var(--tile);
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    color: var(--primary); margin: 0 0 1.25rem 0;
 }
 .cs-icon-wrap svg { width: 1.875rem; height: 1.875rem; display: block; }
 .cta-row { width: 100%; display: flex; justify-content: center; margin-top: clamp(2rem, 4vw, 3rem); }
+main a:not(.call-now):not(.cs-link):not(.cs-li-link):not(.cs-phone):not(.cs-address):not(.cs-button) {
+    color: var(--linkBlue); text-decoration: underline; text-underline-offset: 2px;
+}
+main a:not(.call-now):not(.cs-link):not(.cs-li-link):not(.cs-phone):not(.cs-address):not(.cs-button):hover { color: var(--primary); }
 
 /* ---------- Services ---------- */
-#services-1175 .cs-item { background-color: #fff; border: 1px solid #dde7e9; }
+#services-1175 .cs-item { background-color: #fff; border: 1px solid var(--hairline); }
 #services-1175 .cs-card-group { justify-content: center; }
 #services-1175 .cs-item .cs-icon-wrap { margin-left: auto; margin-right: auto; }
 #services-1175 .cs-h3 { color: var(--primary); }
+@media only screen and (min-width: 64rem) { #services-1175 .cs-item { grid-column: span 6; } }
 
 /* ---------- Why choose us ---------- */
 #why-choose-12 { background-color: var(--bgTint); }
 #why-choose-12 .cs-item .cs-icon-wrap { margin-left: auto; margin-right: auto; }
 #why-choose-12 .cs-h3 { color: var(--primary); }
 
-/* ---------- Numbered list (About / New Patients) ---------- */
-#why-choose-1662 .cs-item-number { color: var(--accent); font-weight: 800; }
+/* ---------- Numbered list ---------- */
+#why-choose-1662 .cs-item-number { color: var(--primary); opacity: .45; min-width: 2.5rem; display: inline-block; }
 #why-choose-1662 .cs-h3 { color: var(--primary); }
+#why-choose-1662 .cs-wrapper { width: 100%; max-width: none; }
+#why-choose-1662 .cs-card-group { width: 100%; display: grid; grid-template-columns: 1fr; gap: clamp(1.25rem, 3vw, 2rem); }
+#why-choose-1662 .cs-item { width: 100%; }
+@media only screen and (min-width: 48rem) {
+    #why-choose-1662 .cs-card-group { grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 4rem); }
+}
 
 /* ---------- Steps ---------- */
-#steps-1674 .cs-number { color: var(--accent); }
+#steps-1674 .cs-number { color: var(--primary); }
 #steps-1674 .cs-h3 { color: var(--primary); }
 
 /* ---------- Reviews ---------- */
 #reviews-1455 { background-color: var(--bgTint); }
-#reviews-1455 .cs-item { background-color: #fff; border: 1px solid #dde7e9; }
+#reviews-1455 .cs-item { background-color: #fff; border: 1px solid var(--hairline); }
 #reviews-1455 .cs-quote { display: none; }
 #reviews-1455 .cs-name { color: var(--primary); font-weight: 700; }
 #reviews-1455 .cs-job { color: var(--bodyTextColor); font-weight: 500; }
 .cs-initials {
-    width: 3.125rem;
-    height: 3.125rem;
-    min-width: 3.125rem;
-    background-color: var(--primary);
-    color: #fff;
-    border-radius: 50%;
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: .02em;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 3.125rem; height: 3.125rem; min-width: 3.125rem;
+    background-color: var(--primary); color: #fff; border-radius: 50%;
+    font-size: 1rem; font-weight: 700; letter-spacing: .02em;
+    display: flex; align-items: center; justify-content: center;
 }
-.cs-stars { display: flex; gap: .125rem; margin: 0 0 .75rem 0; color: var(--accent); }
+.cs-stars { display: flex; gap: .125rem; margin: 0 0 .75rem 0; color: var(--primary); }
 .cs-stars svg { width: 1.125rem; height: 1.125rem; display: block; }
 .rating-summary { text-align: center; }
 .rating-summary .rating-score {
-    font-size: clamp(3rem, 8vw, 4.5rem);
-    font-weight: 900;
-    line-height: 1;
-    color: var(--primary);
-    display: block;
+    font-size: clamp(3rem, 8vw, 4.5rem); font-weight: 900; line-height: 1;
+    color: var(--primary); display: block;
 }
 .rating-summary .cs-stars { justify-content: center; margin: 1rem 0 .5rem; }
 .rating-summary .cs-stars svg { width: 1.75rem; height: 1.75rem; }
@@ -2337,188 +2327,78 @@ h1, h2, h3, h4, .cs-title, .cs-h3, .cs-int-title { font-family: inherit; }
 #faq-1263 { background-color: var(--primary); }
 #faq-1263 .cs-background { display: none; }
 #faq-1263 .cs-title { color: #fff; }
-#faq-1263 .cs-topper { color: #8fd0db; }
-#faq-1263 .cs-faq-item { border-radius: 6px; }
+#faq-1263 .cs-topper { color: var(--onBlueSoft); }
+#faq-1263 .cs-faq-item { background-color: rgba(255,255,255,.08); border-radius: 6px; }
+#faq-1263 .cs-faq-item.active { background-color: rgba(255,255,255,.13); }
+#faq-1263 .cs-faq-item:before, #faq-1263 .cs-button:before, #faq-1263 .cs-button:after { background-color: var(--onBlueSoft); }
 #faq-1263 .cs-button-text { color: #fff; }
+#faq-1263 .cs-item-p { color: var(--onBlueText); }
 
-/* ---------- Contact list ---------- */
+/* ---------- Contact block ---------- */
+#cta-2144 { background-color: var(--bgTint); padding: clamp(3.75rem, 7.5vw, 6.25rem) 1rem; }
 #cta-2144 .cs-picture { display: none; }
-#cta-2144 { background-color: var(--bgTint); }
-#cta-2144 .cs-container { background-color: var(--primary); border-radius: 6px; }
-#cta-2144 .cs-title { color: #fff; }
-#cta-2144 .cs-topper { color: #8fd0db; }
-#cta-2144 .cs-phone, #cta-2144 .cs-address, #cta-2144 .cs-hours { color: #fff; text-decoration: none; display: block; }
-#cta-2144 .cs-phone { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 800; }
-#cta-2144 .cs-phone:hover { color: #8fd0db; }
-#cta-2144 .cs-hours-table { width: 100%; max-width: 24rem; border-collapse: collapse; color: #d7e6ea; margin-top: 1.5rem; }
+#cta-2144 .cs-container {
+    background-color: var(--primary); border-radius: 6px;
+    max-width: 70rem; box-sizing: border-box;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    display: grid; grid-template-columns: 1fr; align-items: start;
+    gap: clamp(2rem, 4vw, 3rem);
+}
+#cta-2144 .cs-left-section, #cta-2144 .cs-right-section { width: 100%; }
+#cta-2144 .cs-title { color: #fff; font-size: clamp(2.25rem, 5vw, 3.25rem); text-transform: none; margin: 0; max-width: 18ch; }
+#cta-2144 .cs-topper { color: var(--onBlueSoft); }
+#cta-2144 .cs-left-section .cs-text { color: var(--onBlueText); margin-top: 1rem; }
+#cta-2144 .cs-contact { display: block; align-items: stretch; width: 100%; }
+#cta-2144 .cs-phone, #cta-2144 .cs-address {
+    color: #fff; text-decoration: none; display: block;
+    text-align: left; max-width: none; margin: 0 0 1rem 0;
+}
+#cta-2144 .cs-phone { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; line-height: 1.2; margin-bottom: .5rem; }
+#cta-2144 .cs-phone:hover { color: var(--onBlueSoft); }
+#cta-2144 .cs-address { font-size: 1.0625rem; line-height: 1.5; color: var(--onBlueText); }
+#cta-2144 .cs-address:hover { color: #fff; }
+#cta-2144 .cs-hours-table { width: 100%; max-width: none; border-collapse: collapse; color: var(--onBlueText); margin-top: 1.5rem; }
+#cta-2144 .cs-hours-table caption { text-align: left; padding-bottom: .5rem; }
 #cta-2144 .cs-hours-table th { text-align: left; font-weight: 600; padding: .4rem 0; }
 #cta-2144 .cs-hours-table td { text-align: right; padding: .4rem 0; }
 #cta-2144 .cta-row { justify-content: flex-start; }
+@media only screen and (min-width: 48rem) {
+    #cta-2144 .cs-container { grid-template-columns: 1fr 1fr; align-items: center; }
+    #cta-2144 .cs-right-section { max-width: none; text-align: left; flex: initial; }
+}
 
 /* ---------- Map ---------- */
-#map-720 { width: 100%; background-color: var(--bgTint); padding: 0; position: relative; }
+#map-720 { display: block; min-height: 0; width: 100%; background-color: var(--bgTint); padding: 0; position: relative; }
 #map-720 .map-wrap { width: 100%; height: clamp(20rem, 45vw, 30rem); position: relative; }
-#map-720 iframe { width: 100%; height: 100%; border: 0; display: block; filter: grayscale(0.25); }
+#map-720 iframe { width: 100%; height: 100%; border: 0; display: block; }
 #map-720 .map-cta {
-    width: 100%;
-    box-sizing: border-box;
-    padding: clamp(1.5rem, 4vw, 2.5rem) 1rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    text-align: center;
+    width: 100%; box-sizing: border-box; padding: clamp(1.5rem, 4vw, 2.5rem) 1rem;
+    display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center;
 }
 #map-720 .map-cta p { margin: 0; max-width: 34rem; color: var(--bodyTextColor); }
 #map-720 .map-cta strong { color: var(--primary); }
 
 /* ---------- Footer ---------- */
 #cs-footer-1782 { background-color: var(--primary); }
-#cs-footer-1782 .cs-logo-text { font-size: 1.25rem; font-weight: 800; color: #fff; text-decoration: none; display: block; margin-bottom: 1rem; }
-#cs-footer-1782 .cs-logo-text span { display: block; font-size: .75em; font-weight: 600; color: #8fd0db; letter-spacing: .04em; }
-#cs-footer-1782 .cs-text, #cs-footer-1782 .cs-link, #cs-footer-1782 .cs-credit, #cs-footer-1782 .cs-contact-link { color: #d7e6ea; }
-#cs-footer-1782 .cs-header, #cs-footer-1782 .cs-topper { color: #8fd0db; }
-#cs-footer-1782 .cs-link:hover, #cs-footer-1782 .cs-contact-link:hover { color: #fff; }
-#cs-footer-1782 .cs-table th, #cs-footer-1782 .cs-table td { color: #d7e6ea; }
+#cs-footer-1782 .cs-logo-text { font-size: 1.0625rem; font-weight: 800; color: #fff; text-decoration: none; display: block; margin-bottom: 1rem; }
+#cs-footer-1782 .cs-logo-text span { display: block; font-size: .75em; font-weight: 600; color: var(--onBlueSoft); letter-spacing: .04em; }
+#cs-footer-1782 .cs-text, #cs-footer-1782 .cs-link, #cs-footer-1782 .cs-credit, #cs-footer-1782 .cs-contact-link { color: var(--onBlueText); }
+#cs-footer-1782 .cs-header, #cs-footer-1782 .cs-topper { color: var(--onBlueSoft); }
+#cs-footer-1782 .cs-link:hover, #cs-footer-1782 .cs-contact-link:hover,
+#cs-footer-1782 .cs-bottom-link:hover, #cs-footer-1782 .cs-credit-link:hover { color: #fff; }
+#cs-footer-1782 .cs-table { background-color: rgba(255,255,255,.07); border-radius: 6px; }
+#cs-footer-1782 .cs-table caption { padding: 1rem 1.5rem 0; text-align: left; }
+#cs-footer-1782 .cs-table tr { border-color: rgba(255,255,255,.13); }
+#cs-footer-1782 .cs-table th, #cs-footer-1782 .cs-table td { color: var(--onBlueText); }
+#cs-footer-1782 .cs-bottom { border-top: 1px solid rgba(255,255,255,.15); }
+#cs-footer-1782 .cs-bottom-link { color: var(--onBlueText); }
+#cs-footer-1782 .cs-credit-link { color: var(--onBlueSoft); }
 #cs-footer-1782 .cs-footer-cta { margin-top: 1.5rem; }
-#cs-footer-1782 .cs-credit-link { color: #8fd0db; }
 
 /* Nothing scrolls sideways */
 html, body { overflow-x: hidden; max-width: 100%; }
 img, svg, iframe, table { max-width: 100%; }
 
-/* Two services fill the row on desktop instead of leaving half the grid empty */
-@media only screen and (min-width: 64rem) {
-    #services-1175 .cs-item { grid-column: span 6; }
-}
-
-/* ===== Fixes after reviewing the rendered pages ===== */
-/* Map band: the library section is a centring flexbox; we stack map over CTA instead */
-#map-720 { display: block; min-height: 0; padding: 0; }
-#map-720 .map-cta { text-align: center; }
-
-/* Footer hours table + bottom bar belong to the teal footer, not the library's near-black */
-#cs-footer-1782 .cs-table { background-color: rgba(255, 255, 255, 0.06); border-radius: 6px; }
-#cs-footer-1782 .cs-table caption { padding: 1rem 1.5rem 0; text-align: left; }
-#cs-footer-1782 .cs-table tr { border-color: rgba(255, 255, 255, 0.12); }
-#cs-footer-1782 .cs-bottom { border-top: 1px solid rgba(255, 255, 255, 0.14); }
-#cs-footer-1782 .cs-bottom-link:hover, #cs-footer-1782 .cs-credit-link:hover { color: #fff; }
-
-/* Tighten the hero: the library leaves room for a much taller nav than ours */
-#hero-1351 {
-    padding-top: clamp(9.5rem, 18vw, 14rem);
-    padding-bottom: clamp(5.5rem, 10vw, 9rem);
-}
-
-/* Park the hover wedge fully outside the button so it is invisible at rest */
-.call-now:before { left: -175%; }
-.call-now:hover:before { left: -25%; }
-#cs-footer-1782 .cs-logo-text { font-size: 1.0625rem; }
-
-/* The FAQ library section ships violet panels — recolour to the teal palette */
-#faq-1263 .cs-faq-item { background-color: rgba(255, 255, 255, 0.07); }
-#faq-1263 .cs-faq-item.active { background-color: rgba(255, 255, 255, 0.11); }
-#faq-1263 .cs-faq-item:before, #faq-1263 .cs-button:before, #faq-1263 .cs-button:after { background-color: #8fd0db; }
-#faq-1263 .cs-item-p { color: #d7e6ea; }
-#faq-1263 .cs-faq-item .cs-button-text { color: #fff; }
-
-/* Keep the accent on buttons and links: step numbers use the structure colour */
-#steps-1674 .cs-number { color: var(--primary); }
-
-/* ===== Contact block: the library sizes this for a 3-line contact list, not an hours table ===== */
-#cta-2144 { padding: clamp(3.75rem, 7.5vw, 6.25rem) 1rem; }
-#cta-2144 .cs-container {
-    max-width: 70rem;
-    box-sizing: border-box;
-    padding: clamp(2rem, 5vw, 3.5rem);
-    display: grid;
-    grid-template-columns: 1fr;
-    align-items: start;
-    gap: clamp(2rem, 4vw, 3rem);
-}
-#cta-2144 .cs-left-section, #cta-2144 .cs-right-section { width: 100%; }
-#cta-2144 .cs-title {
-    font-size: clamp(2.25rem, 5vw, 3.25rem);
-    text-transform: none;
-    margin: 0;
-    max-width: 18ch;
-}
-#cta-2144 .cs-contact { display: block; align-items: stretch; }
-#cta-2144 .cs-phone, #cta-2144 .cs-address {
-    text-align: left;
-    font-size: inherit;
-    max-width: none;
-    margin: 0 0 1rem 0;
-}
-#cta-2144 .cs-address { font-size: 1.0625rem; line-height: 1.5; color: #d7e6ea; }
-#cta-2144 .cs-address:hover { color: #fff; }
-@media only screen and (min-width: 48rem) {
-    #cta-2144 .cs-container { grid-template-columns: 1fr 1fr; }
-}
-
-/* Contact: give the hours table the full column and put the phone back at display size */
-#cta-2144 .cs-contact { width: 100%; }
-#cta-2144 .cs-hours-table { max-width: none; }
-#cta-2144 .cs-hours-table caption { text-align: left; padding-bottom: .5rem; }
-#cta-2144 .cs-phone { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; margin-bottom: .5rem; }
-#cta-2144 .cs-left-section .cs-text { color: #d7e6ea; margin-top: 1rem; }
-
-/* The library caps this column at 45% for a flex row; we use a grid, so release it */
-@media only screen and (min-width: 48rem) {
-    #cta-2144 .cs-right-section { max-width: none; text-align: left; flex: initial; }
-}
-
-@media only screen and (min-width: 48rem) {
-    #cta-2144 .cs-container { align-items: center; }
-}
-
-/* Body links take the accent, never the browser default blue/purple */
-main a:not(.call-now):not(.cs-link):not(.cs-li-link):not(.cs-phone):not(.cs-address):not(.cs-button) {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-main a:not(.call-now):not(.cs-link):not(.cs-li-link):not(.cs-phone):not(.cs-address):not(.cs-button):hover { color: var(--accentDark); }
-#banner-558 .cs-link, #banner-558 .cs-link:visited { text-decoration: none; }
-
-/* The numbered list is a two-column layout; let it use the full width */
-#why-choose-1662 .cs-wrapper { width: 100%; max-width: none; }
-#why-choose-1662 .cs-card-group {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: clamp(1.25rem, 3vw, 2rem);
-}
-@media only screen and (min-width: 48rem) {
-    #why-choose-1662 .cs-card-group { grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 4rem); }
-}
-#why-choose-1662 .cs-item { width: 100%; }
-
-/* Numbers align in a fixed gutter, in the structure colour (accent stays on buttons and links) */
-#why-choose-1662 .cs-item-number {
-    color: var(--primary);
-    opacity: .45;
-    min-width: 2.5rem;
-    display: inline-block;
-}
-
-/* ===== Fixed header stack: preview bar + nav travel together ===== */
-.site-top {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 10000;
-}
-#cs-navigation { position: relative; top: auto; left: auto; }
-@media only screen and (max-width: 1023.5px) { #cs-navigation { position: relative; } }
-@media only screen and (min-width: 64rem) { #cs-navigation { position: relative; } }
-/* script.js sets --topH to the stack's measured height */
-body { padding-top: var(--topH, 6rem); }
-#hero-1351 { padding-top: clamp(3.5rem, 7vw, 6rem); }
-#banner-558 { padding-top: clamp(3rem, 6vw, 5rem); }
-
-/* Keep the preview notice to one line on phones where we can */
-@media only screen and (max-width: 29.9rem) {
-    .preview-bar { font-size: 0.6875rem; padding: 0.4rem 0.75rem; }
-}
+/* The library's dark top overlay exists to darken a photo for the nav; our hero is
+   already solid blue, and it sat above the text and muddied it. */
+#hero-1351:before { display: none; }
