@@ -19,7 +19,11 @@
     --sectionPadding: clamp(3.75rem, 7.82vw, 6.25rem) 1rem;
 }
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+    /* fixed nav sits on top, so anchor targets need clearance */
+    scroll-padding-top: 6rem;
+}
 body {
     margin: 0;
     padding: 0;
