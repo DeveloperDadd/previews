@@ -2402,3 +2402,13 @@ img, svg, iframe, table { max-width: 100%; }
 /* The library's dark top overlay exists to darken a photo for the nav; our hero is
    already solid blue, and it sat above the text and muddied it. */
 #hero-1351:before { display: none; }
+
+/* Page banner gets a low-poly SVG so the interior strips aren't flat blue.
+   Palette narrowed to #002B85-#1340AC, so white stays at 8.9:1 over any facet. */
+#banner-558 {
+    background-color: var(--primary);
+    background-image: url("banner-bg.svg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
