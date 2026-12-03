@@ -17,6 +17,18 @@ TEL = f'tel:{PHONE_E164}'
 SMS = f'sms:{PHONE_E164}'
 SITE = 'https://critchfieldsystems.com'
 
+# Google Tag Manager (GTM-MW2ZHVMC). Goes as high in <head> as possible on every page,
+# right after the charset and viewport meta tags.
+GOOGLE_TAG = '''    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MW2ZHVMC"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <!-- End Google Tag Manager -->
+'''
+
 # Microsoft Clarity (approved third-party script exception; see CLAUDE.md). Goes in <head> of every page.
 CLARITY = '''    <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
@@ -252,7 +264,7 @@ def head(title, desc, css, path):
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{title}</title>
+{GOOGLE_TAG}    <title>{title}</title>
     <meta name="description" content="{desc}">
     <link rel="canonical" href="{url}">
     <meta name="theme-color" content="#0B2350">
@@ -1423,6 +1435,7 @@ for (const item of faqItems) {
 
 # ---------------------------------------------------------------- legal pages
 LEGAL_UPDATED = 'November 28, 2026'
+PRIVACY_UPDATED = 'December 2, 2026'  # Google Analytics added
 LEGAL_SECTIONS = [
     ('hero/hero-493-centered-band-line-eyebrow', '493', []),
 ]
@@ -1439,7 +1452,7 @@ LEGAL_OVR = HERO_493_OVR + """
 #legal .cs-updated { font-weight: 600; color: var(--headerColor); }
 """
 
-PRIVACY_BODY = hero_493('Legal', 'Privacy Policy', f'How Critchfield Systems collects, uses and protects your information. Last updated {LEGAL_UPDATED}.') + f'''
+PRIVACY_BODY = hero_493('Legal', 'Privacy Policy', f'How Critchfield Systems collects, uses and protects your information. Last updated {PRIVACY_UPDATED}.') + f'''
 <section id="legal">
     <div class="cs-container">
         <h2>Who we are</h2>
@@ -1471,6 +1484,7 @@ PRIVACY_BODY = hero_493('Legal', 'Privacy Policy', f'How Critchfield Systems col
         <ul>
             <li><strong>Cloudflare</strong> hosts this website and provides Cloudflare Web Analytics for basic traffic statistics. Cloudflare describes Web Analytics as privacy-focused, and it does not use cookies to track visitors. Cloudflare also processes visitor IP addresses as part of delivering and securing the site. See the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy Policy</a>.</li>
             <li><strong>Microsoft Clarity</strong> is a free analytics tool that records how visitors use this website, including session replays and heatmaps. Clarity uses cookies and similar technologies to recognize a visit across pages, and it masks sensitive content by default. Microsoft receives and processes this data under the <a href="https://privacy.microsoft.com/en-us/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a> and the <a href="https://clarity.microsoft.com/terms" target="_blank" rel="noopener">Clarity terms</a>.</li>
+            <li><strong>Google Analytics</strong> (loaded through Google Tag Manager) shows us how visitors find and use this website, such as which pages are viewed and how long a visit lasts. It sets cookies and sends information about your visit to Google, including your IP address and browser and device information. Google uses this information under the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>; see also <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from sites that use its services</a>. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out browser add-on</a>.</li>
             <li><strong>Meta Pixel</strong> (Meta, the company behind Facebook and Instagram) helps us measure the results of our ads and show them to people who may be interested. The pixel sets cookies and sends information about your visit to Meta, such as the pages you view and actions you take, along with your IP address and browser and device information. Meta uses this information under its own policies, including the <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta Privacy Policy</a>. You can manage how Meta uses your activity for ads in your <a href="https://www.facebook.com/adpreferences/" target="_blank" rel="noopener">Meta ad preferences</a>.</li>
             <li><strong>HighLevel (LeadConnector)</strong> provides the chat widget on this website and helps us manage messages and contacts. When you use the widget, it receives the information you enter and may receive technical information such as your IP address and browser type.</li>
             <li><strong>Google Fonts</strong> serves the typeface used on this website. When a page loads, your browser requests the font from Google, which means Google receives your IP address. See the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>

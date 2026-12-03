@@ -259,6 +259,18 @@ def footer():
     assert 'href=""' not in h, 'footer has empty link'
     return h
 
+# Google Tag Manager (GTM-MW2ZHVMC). Goes as high in <head> as possible on every page,
+# right after the charset and viewport meta tags.
+GOOGLE_TAG = '''    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MW2ZHVMC"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <!-- End Google Tag Manager -->
+'''
+
 # ---------------------------------------------------------------- page shell
 def head(title, desc, page_css_file):
     return f'''<!DOCTYPE html>
@@ -266,7 +278,7 @@ def head(title, desc, page_css_file):
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{title}</title>
+{GOOGLE_TAG}    <title>{title}</title>
     <meta name="description" content="{desc}">
     <!-- Sample site: kept out of search results -->
     <meta name="robots" content="noindex, nofollow">
