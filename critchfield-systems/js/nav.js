@@ -121,3 +121,11 @@ document.addEventListener("click", (event) => {
 		fbq("track", "Contact");
 	}
 });
+
+// Meta Pixel: count clicks on any Buy Now (checkout) link as an InitiateCheckout event
+document.addEventListener("click", (event) => {
+	const link = event.target.closest('a[href^="https://go.critchfieldsystems.com/checkout"]');
+	if (link && typeof fbq === "function") {
+		fbq("track", "InitiateCheckout");
+	}
+});
