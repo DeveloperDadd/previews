@@ -4554,6 +4554,44 @@ body {
     }
 }
 
+/* ===== button/button3 ===== */
+.cs-button-4 {
+    text-align: center;
+    font-size: 1rem;
+    /* 46px - 56px */
+    line-height: clamp(2.875rem, 8vw, 3.5rem);
+    text-decoration: none;
+    font-weight: 700;
+    min-width: 10.875rem;
+    margin: 0;
+    overflow: hidden;
+    color: #fff;
+    padding: 0 3rem;
+    /* prevents padding and border from affecting height and width */
+    box-sizing: border-box;
+    background-color: #1a1a1a;
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+  }
+  .cs-button-4:before {
+    content: '';
+    width: 150%;
+    height: 110%;
+    background: var(--primary);
+    opacity: 1;
+    position: absolute;
+    display: block;
+    top: 50%;
+    left: -130%;
+    z-index: -2;
+    transform: skew(45deg) translateY(-50%);
+    transition: left .3s;
+  }
+  .cs-button-4:hover:before {
+    left: -20%;
+  }
+
 /* ======================================================================
    SMOOVE CUTZ THEME  (60-30-10)
    60% black  #0b0b0c / #151517   30% ivory #f4efe4   10% gold #c9a24b
@@ -4569,20 +4607,10 @@ body{background:var(--black);color:var(--bodyTextColorWhite);font-family:"Segoe 
 h1,h2,h3,.cs-title{font-family:Georgia,"Times New Roman",serif}
 main > div[id], main > section[id]{scroll-margin-top:6rem}
 
-/* ---- Raised gold Book Now buttons (the only button on the site) ---- */
-body .cs-button-solid, body #cs-navigation .cs-button-solid{
-  display:inline-flex !important;align-items:center;justify-content:center;
-  background:linear-gradient(180deg,#dcb765,#c9a24b) !important;color:#111 !important;
-  font-weight:800 !important;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
-  padding:0 2rem !important;height:3.25rem;line-height:1 !important;border-radius:999px !important;border:0 !important;
-  font-size:.95rem !important;min-width:0;width:auto;
-  box-shadow:0 10px 22px rgba(0,0,0,.45),0 3px 0 #a8832e,inset 0 1px 0 rgba(255,255,255,.45) !important;
-  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;position:relative;z-index:2;overflow:visible;
-}
-body .cs-button-solid:before{display:none !important}
-body .cs-button-solid:hover{transform:translateY(-3px);filter:brightness(1.06);color:#111 !important;
-  box-shadow:0 16px 30px rgba(0,0,0,.5),0 5px 0 #a8832e,inset 0 1px 0 rgba(255,255,255,.5) !important}
-body .cs-button-solid:active{transform:translateY(1px)}
+/* ---- Book Now button: library "button3" (.cs-button-4) as-is, plus a raised shadow + gold edge so it reads on dark sections ---- */
+.cs-button-4{box-shadow:0 0 0 2px var(--primary),0 10px 22px rgba(0,0,0,.45),0 4px 0 #a8832e !important;transition:transform .18s ease,box-shadow .18s ease;text-transform:uppercase;letter-spacing:.05em}
+.cs-button-4:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--primary),0 16px 30px rgba(0,0,0,.5),0 6px 0 #a8832e !important}
+.cs-button-4:active{transform:translateY(1px)}
 a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cs-center-btn{display:flex;justify-content:center;margin-top:2.5rem;width:100%}
 
@@ -4796,3 +4824,5 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #hero-1946 .cs-container{padding-top:0}
 #hero-1946{padding-top:clamp(2rem,5vw,3.5rem)}
 #hero-1351 .cs-background img{filter:brightness(.42)}
+#cs-navigation .cs-nav-button{min-width:0 !important;line-height:2.6rem !important;font-size:.85rem}
+@media (max-width:1023px){#cs-navigation .cs-nav-button{padding:0 1rem !important;font-size:.72rem;letter-spacing:.03em}}
