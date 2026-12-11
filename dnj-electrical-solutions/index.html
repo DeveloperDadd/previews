@@ -26,9 +26,8 @@
 <div class="preview-bar">This is a preview of a new website for DNJ Electrical Solutions. Made by Critchfield Systems.</div>
 <header id="cs-navigation">
     <div class="cs-container">
-        <a href="/dnj-electrical-solutions/" class="cs-logo" aria-label="DNJ Electrical Solutions home page">
-            <img src="/dnj-electrical-solutions/logo.png" alt="" width="40" height="63" decoding="async" aria-hidden="true">
-            <span class="cs-logo-text">DNJ Electrical<small>Solutions</small></span>
+        <a href="/dnj-electrical-solutions/" class="cs-logo" aria-label="Return to DNJ Electrical Solutions Home page">
+            <img src="/dnj-electrical-solutions/logo-dark.svg" alt="" width="249" height="44" aria-hidden="true" decoding="async">
         </a>
         <nav class="cs-nav" aria-label="main navigation">
             <button class="cs-toggle" aria-label="mobile menu toggle" aria-expanded="false" aria-controls="cs-ul-wrapper" aria-haspopup="menu">
@@ -40,28 +39,70 @@
             </button>
             <div class="cs-ul-wrapper" id="cs-ul-wrapper">
                 <ul class="cs-ul">
-                    <li class="cs-li"><a href="/dnj-electrical-solutions/" class="cs-li-link cs-active" aria-current="page">Home</a></li>
-                    <li class="cs-li"><a href="/dnj-electrical-solutions/services/" class="cs-li-link">Services</a></li>
-                    <li class="cs-li"><a href="/dnj-electrical-solutions/reviews/" class="cs-li-link">Reviews</a></li>
-                    <li class="cs-li"><a href="/dnj-electrical-solutions/gallery/" class="cs-li-link">Gallery</a></li>
-                    <li class="cs-li"><a href="/dnj-electrical-solutions/contact/" class="cs-li-link">Contact</a></li>
+                    <li class="cs-li">
+                        <a href="/dnj-electrical-solutions/" class="cs-li-link cs-active" aria-current="page">
+                            Home
+                        </a>
+                    </li>
+                    <li class="cs-li cs-dropdown">
+                        <button class="cs-li-link cs-dropdown-toggle" aria-haspopup="menu" aria-expanded="false" id="services-dropdown-toggle">
+                            Services
+                            <img class="cs-drop-icon" src="/dnj-electrical-solutions/icons/down.svg" alt="" width="15" height="15" decoding="async" aria-hidden="true">
+                        </button>
+                        <ul class="cs-drop-ul" aria-labelledby="services-dropdown-toggle">
+                            <li class="cs-drop-li">
+                                <a href="/dnj-electrical-solutions/services/" class="cs-li-link cs-drop-link">All services</a>
+                            </li>
+                            <li class="cs-drop-li">
+                                <a href="/dnj-electrical-solutions/services/outlet-repair/" class="cs-li-link cs-drop-link">Outlet repair</a>
+                            </li>
+                            <li class="cs-drop-li">
+                                <a href="/dnj-electrical-solutions/services/electrical-wiring-repair/" class="cs-li-link cs-drop-link">Electrical wiring repair</a>
+                            </li>
+                            <li class="cs-drop-li">
+                                <a href="/dnj-electrical-solutions/services/panel-and-meter-work/" class="cs-li-link cs-drop-link">Panel and meter work</a>
+                            </li>
+                            <li class="cs-drop-li">
+                                <a href="/dnj-electrical-solutions/services/commercial-electrical/" class="cs-li-link cs-drop-link">Commercial electrical</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="cs-li">
+                        <a href="/dnj-electrical-solutions/reviews/" class="cs-li-link">
+                            Reviews
+                        </a>
+                    </li>
+                    <li class="cs-li">
+                        <a href="/dnj-electrical-solutions/gallery/" class="cs-li-link">
+                            Gallery
+                        </a>
+                    </li>
+                    <li class="cs-li">
+                        <a href="/dnj-electrical-solutions/contact/" class="cs-li-link">
+                            Contact
+                        </a>
+                    </li>
                 </ul>
             </div>
         </nav>
-        <a href="tel:+18594332115" class="call-now cs-nav-button">Call Now</a>
+        <a href="tel:+18594332115" class="cs-button-4 call-now cs-nav-button">Call Now</a>
     </div>
 </header>
 <main id="main">
 <section id="hero-2151">
     <div class="cs-container">
         <div class="cs-content">
-            <span class="cs-topper">Electrician in Lexington, KY</span>
-            <h1 class="cs-title">DNJ Electrical Solutions<span class="cs-sub">Electricians in Lexington, Kentucky</span></h1>
-            <p class="cs-text">Outlet repair, wiring repair, panel and meter work, and commercial electrical. Rated 4.8 stars by 75 Google reviewers. Open 24 hours, every day.</p>
-            <a href="tel:+18594332115" class="call-now">Call Now</a>
+            <span class="cs-topper">Electricians in Lexington, Kentucky</span>
+            <h1 class="cs-title">DNJ Electrical Solutions</h1>
+            <p class="cs-text">
+                Outlet repair, electrical wiring repair, panel and meter work, and commercial electrical. Rated 4.8 stars by 75 Google reviewers. Open 24 hours, every day.
+            </p>
+            <a href="tel:+18594332115" class="cs-button-4 call-now">Call Now</a>
         </div>
         <picture class="cs-background">
-            <img src="/dnj-electrical-solutions/images/panel-install.jpg" alt="A DNJ crew member giving two thumbs up next to a meter base and panel installed on an exterior wall" width="609" height="812" fetchpriority="high" decoding="async">
+            <source media="(max-width: 600px)" srcset="/dnj-electrical-solutions/images/panel-install.jpg">
+            <source media="(min-width: 601px)" srcset="/dnj-electrical-solutions/images/panel-install.jpg">
+            <img decoding="async" fetchpriority="high" src="/dnj-electrical-solutions/images/panel-install.jpg" alt="A DNJ crew member giving two thumbs up next to a meter base and panel installed on an exterior wall" width="609" height="812">
         </picture>
     </div>
 </section>
@@ -72,35 +113,45 @@
                 <span class="cs-topper">Our services</span>
                 <h2 class="cs-title">Electrical work in Lexington and beyond</h2>
             </div>
-            <p class="cs-text">Call DNJ for outlet repair, wiring repair, panel and meter work, and commercial electrical. Open 24 hours, every day.</p>
+            <p class="cs-text">
+                Call DNJ for outlet repair, wiring repair, panel and meter work, and commercial electrical. Open 24 hours, every day.
+            </p>
         </div>
         <ul class="cs-card-group">
             <li class="cs-item">
                 <a href="/dnj-electrical-solutions/services/outlet-repair/" class="cs-link">
                     <h3 class="cs-h3">Outlet repair</h3>
-                    <p class="cs-item-text">Outlets that are dead, warm, loose, or sparking. Google reviewers mention outlet repair by name.</p>
+                    <p class="cs-item-text">
+                        Outlets that are dead, warm, loose, or sparking. Google reviewers mention outlet repair by name.
+                    </p>
                 </a>
             </li>
             <li class="cs-item">
                 <a href="/dnj-electrical-solutions/services/electrical-wiring-repair/" class="cs-link">
                     <h3 class="cs-h3">Electrical wiring repair</h3>
-                    <p class="cs-item-text">Flickering lights, tripping breakers and dead circuits. Eight Google reviewers mention wiring repair.</p>
+                    <p class="cs-item-text">
+                        Flickering lights, tripping breakers and dead circuits. Eight Google reviewers mention wiring repair.
+                    </p>
                 </a>
             </li>
             <li class="cs-item">
                 <a href="/dnj-electrical-solutions/services/panel-and-meter-work/" class="cs-link">
                     <h3 class="cs-h3">Panel and meter work</h3>
-                    <p class="cs-item-text">Service panels, sub-panels and meter bases, like the install in our photos.</p>
+                    <p class="cs-item-text">
+                        Service panels, sub-panels and meter bases, like the install in our photos.
+                    </p>
                 </a>
             </li>
             <li class="cs-item">
                 <a href="/dnj-electrical-solutions/services/commercial-electrical/" class="cs-link">
                     <h3 class="cs-h3">Commercial electrical</h3>
-                    <p class="cs-item-text">Electrical work on commercial buildings and job sites, including Railyard Lexington.</p>
+                    <p class="cs-item-text">
+                        Electrical work on commercial buildings and job sites, including Railyard Lexington.
+                    </p>
                 </a>
             </li>
         </ul>
-        <div class="cs-cta"><a href="tel:+18594332115" class="call-now">Call Now</a></div>
+        <a href="tel:+18594332115" class="cs-button-4 call-now">Call Now</a>
     </div>
 </section>
 <section id="reviews-2248">
@@ -108,32 +159,52 @@
         <div class="cs-content">
             <span class="cs-topper">Reviews</span>
             <h2 class="cs-title">4.8 stars from 75 Google reviews</h2>
-            <a class="text-link" href="/dnj-electrical-solutions/reviews/">Read more reviews</a>
         </div>
         <ul class="cs-card-group">
             <li class="cs-item">
-                <span class="cs-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                <p class="cs-item-text">DNJ has completed two jobs for me. Each time, they showed up promptly, completed the work in a professional manner, and charged a reasonable amount. Everyone was also very personable and answered all of my questions in a manner that I, a non-electrician, understood. I'll be happy to use them again.</p>
+                <p class="cs-item-text">
+                    DNJ has completed two jobs for me. Each time, they showed up promptly, completed the work in a professional manner, and charged a reasonable amount. Everyone was also very personable and answered all of my questions in a manner that I, a non-electrician, understood. I'll be happy to use them again.
+                </p>
+                <picture class="cs-wrapper">
+                    <img class="cs-quote" aria-hidden="true" loading="lazy" decoding="async" src="/dnj-electrical-solutions/icons/quote.svg" alt="quote" width="20" height="16">
+                </picture>
                 <div class="cs-info">
-                    <span class="cs-name">Michael Braun<span class="cs-desc">Google review</span></span>
+                    <span class="cs-name">
+                        Michael Braun
+                        <span class="cs-desc">5-star Google review</span>
+                    </span>
                 </div>
             </li>
             <li class="cs-item">
-                <span class="cs-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                <p class="cs-item-text">Rafa and Juan were great and easy to communicate with, will definitely use again in the future!</p>
+                <p class="cs-item-text">
+                    Rafa and Juan were great and easy to communicate with, will definitely use again in the future!
+                </p>
+                <picture class="cs-wrapper">
+                    <img class="cs-quote" aria-hidden="true" loading="lazy" decoding="async" src="/dnj-electrical-solutions/icons/quote.svg" alt="quote" width="20" height="16">
+                </picture>
                 <div class="cs-info">
-                    <span class="cs-name">Sullapa “Suyapa” Medrano Gonzalez<span class="cs-desc">Google review</span></span>
+                    <span class="cs-name">
+                        Sullapa “Suyapa” Medrano Gonzalez
+                        <span class="cs-desc">5-star Google review</span>
+                    </span>
                 </div>
             </li>
             <li class="cs-item">
-                <span class="cs-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                <p class="cs-item-text">When I think of high standards of excellence for basketball I think of Michael Jordan, when I think of greatest groups ever I think the Beatles and when I think of wicked awesome amazing electricians I think DNJ. DNJ is the howl at the moon wolf pack you have been waiting for to take care of all of your electrical needs!</p>
+                <p class="cs-item-text">
+                    When I think of high standards of excellence for basketball I think of Michael Jordan, when I think of greatest groups ever I think the Beatles and when I think of wicked awesome amazing electricians I think DNJ. DNJ is the howl at the moon wolf pack you have been waiting for to take care of all of your electrical needs!
+                </p>
+                <picture class="cs-wrapper">
+                    <img class="cs-quote" aria-hidden="true" loading="lazy" decoding="async" src="/dnj-electrical-solutions/icons/quote.svg" alt="quote" width="20" height="16">
+                </picture>
                 <div class="cs-info">
-                    <span class="cs-name">Joshua Flowers<span class="cs-desc">Google review</span></span>
+                    <span class="cs-name">
+                        Joshua Flowers
+                        <span class="cs-desc">5-star Google review</span>
+                    </span>
                 </div>
             </li>
         </ul>
-        <div class="cs-cta"><a href="tel:+18594332115" class="call-now">Call Now</a></div>
+        <a href="tel:+18594332115" class="cs-button-4 call-now">Call Now</a>
     </div>
 </section>
 <section id="why-choose-505">
@@ -143,25 +214,33 @@
                 <span class="cs-topper">Why choose us</span>
                 <h2 class="cs-title">Why customers call DNJ</h2>
             </div>
-            <p class="cs-text">What the Google listing shows about DNJ Electrical Solutions.</p>
+            <p class="cs-text">
+                What the DNJ Electrical Solutions Google listing and its reviews show.
+            </p>
         </div>
         <ul class="cs-card-group">
             <li class="cs-item">
                 <h3 class="cs-h3">4.8 stars on Google</h3>
-                <p class="cs-item-text">DNJ Electrical Solutions is rated 4.8 out of 5 from 75 Google reviews.</p>
+                <p class="cs-item-text">
+                    DNJ Electrical Solutions is rated 4.8 out of 5 from 75 Google reviews.
+                </p>
             </li>
             <li class="cs-item">
                 <h3 class="cs-h3">Open 24 hours</h3>
-                <p class="cs-item-text">Google lists DNJ as open 24 hours a day, every day of the week.</p>
+                <p class="cs-item-text">
+                    Google lists DNJ as open 24 hours a day, every day of the week.
+                </p>
             </li>
             <li class="cs-item">
                 <h3 class="cs-h3">Polite and clear</h3>
-                <p class="cs-item-text">Nine Google reviewers mention polite staff and four mention clear explanations.</p>
+                <p class="cs-item-text">
+                    Nine Google reviewers mention polite staff and four mention clear explanations.
+                </p>
             </li>
         </ul>
     </div>
 </section>
-<section id="locations-1697">
+<section id="locations-1697" class="areas">
     <div class="cs-container">
         <div class="cs-content">
             <span class="cs-topper">Areas we serve</span>
@@ -169,30 +248,65 @@
         </div>
         <ul class="cs-card-group">
             <li class="cs-item">
-                <h3 class="cs-h3">Lexington</h3>
-                <span class="cs-item-text">Kentucky</span>
+                <h3 class="cs-h3">Lexington, KY</h3>
+                <span class="cs-item-text cs-address">
+                    DNJ Electrical Solutions serves Lexington, Kentucky.
+                </span>
+                <a class="cs-item-text" href="tel:+18594332115">(859) 433-2115</a>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Lexington%2C+KY" class="cs-link" target="_blank" rel="noopener">
+                    <span class="cs-link-text">View on Google Maps</span>
+                    <img class="cs-arrow" loading="lazy" decoding="async" src="/dnj-electrical-solutions/icons/arrow.svg" alt="icon" width="20" height="20" aria-hidden="true" />
+                </a>
             </li>
             <li class="cs-item">
-                <h3 class="cs-h3">Louisville</h3>
-                <span class="cs-item-text">Kentucky</span>
+                <h3 class="cs-h3">Louisville, KY</h3>
+                <span class="cs-item-text cs-address">
+                    DNJ Electrical Solutions serves Louisville, Kentucky.
+                </span>
+                <a class="cs-item-text" href="tel:+18594332115">(859) 433-2115</a>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Louisville%2C+KY" class="cs-link" target="_blank" rel="noopener">
+                    <span class="cs-link-text">View on Google Maps</span>
+                    <img class="cs-arrow" loading="lazy" decoding="async" src="/dnj-electrical-solutions/icons/arrow.svg" alt="icon" width="20" height="20" aria-hidden="true" />
+                </a>
             </li>
             <li class="cs-item">
-                <h3 class="cs-h3">Somerset</h3>
-                <span class="cs-item-text">Kentucky</span>
+                <h3 class="cs-h3">Somerset, KY</h3>
+                <span class="cs-item-text cs-address">
+                    DNJ Electrical Solutions serves Somerset, Kentucky.
+                </span>
+                <a class="cs-item-text" href="tel:+18594332115">(859) 433-2115</a>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Somerset%2C+KY" class="cs-link" target="_blank" rel="noopener">
+                    <span class="cs-link-text">View on Google Maps</span>
+                    <img class="cs-arrow" loading="lazy" decoding="async" src="/dnj-electrical-solutions/icons/arrow.svg" alt="icon" width="20" height="20" aria-hidden="true" />
+                </a>
             </li>
         </ul>
     </div>
 </section>
-<section id="map-720">
+<section id="locations-2560">
     <div class="cs-container">
-        <div class="cs-panel">
+        <div class="cs-content">
             <span class="cs-topper">Location</span>
             <h2 class="cs-title">Based in Lexington, KY</h2>
-            <p class="cs-text">DNJ Electrical Solutions comes to you. Open 24 hours, every day. Call (859) 433-2115.</p>
-            <a href="tel:+18594332115" class="call-now">Call Now</a>
+            <p class="cs-text">DNJ Electrical Solutions comes to you in Lexington, Louisville and Somerset. Open 24 hours, every day.</p>
         </div>
-        <div class="cs-map-wrap">
-            <iframe class="cs-map" src="https://maps.google.com/maps?q=Lexington%2C%20KY&amp;output=embed" loading="lazy" title="Map of Lexington, KY, where DNJ Electrical Solutions is based" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="cs-map-wrapper">
+            <div class="cs-map">
+                <iframe src="https://maps.google.com/maps?q=Lexington%2C%20KY&amp;output=embed" loading="lazy" title="Map of Lexington, KY, where DNJ Electrical Solutions is based" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="cs-wrapper">
+                <picture class="cs-picture">
+                    <img loading="lazy" decoding="async" src="/dnj-electrical-solutions/images/branded-truck.jpg" alt="A DNJ Electrical Solutions truck at a night job site" width="609" height="812" />
+                </picture>
+                <div class="cs-flex">
+                    <h3 class="cs-h3">DNJ Electrical Solutions</h3>
+                    <div class="cs-location">
+                        <img class="cs-icon" loading="lazy" decoding="async" src="/dnj-electrical-solutions/icons/pin.svg" alt="location icon" width="16" height="16" />
+                        <a class="cs-link" href="tel:+18594332115">(859) 433-2115 · Lexington, KY</a>
+                    </div>
+                    <a href="tel:+18594332115" class="cs-button-4 call-now">Call Now</a>
+                </div>
+            </div>
         </div>
     </div>
 </section>
@@ -201,48 +315,100 @@
     <div class="cs-container">
         <div class="cs-logo-group">
             <a aria-label="go back to home" class="cs-logo" href="/dnj-electrical-solutions/">
-                <img class="cs-logo-img" aria-hidden="true" loading="lazy" decoding="async" src="/dnj-electrical-solutions/logo.png" alt="" width="46" height="72">
-                <span class="cs-logo-text">DNJ Electrical<small>Solutions</small></span>
+                <img class="cs-logo-img" aria-hidden="true" loading="lazy" decoding="async" src="/dnj-electrical-solutions/logo-white.svg" alt="logo" width="249" height="44">
             </a>
-            <p class="cs-text">Electricians based in Lexington, Kentucky. Outlet repair, wiring repair, panel and meter work, and commercial electrical.</p>
+            <p class="cs-text">
+                Electricians based in Lexington, Kentucky. Outlet repair, electrical wiring repair, panel and meter work, and commercial electrical. Open 24 hours, every day.
+            </p>
             <div class="cs-contact">
                 <div class="cs-contact-info">
-                    <span class="cs-topper">Phone</span>
+                    <span class="cs-topper">Call us anytime</span>
                     <a href="tel:+18594332115" class="cs-contact-link">(859) 433-2115</a>
                 </div>
                 <div class="cs-contact-info">
                     <span class="cs-topper">Area served</span>
-                    <span class="cs-contact-link">Lexington, Louisville and Somerset, KY</span>
+                    <a href="/dnj-electrical-solutions/contact/" class="cs-contact-link">Lexington, Louisville and Somerset, KY</a>
                 </div>
             </div>
-            <div class="cs-footer-call"><a href="tel:+18594332115" class="call-now">Call Now</a></div>
+            <a href="tel:+18594332115" class="cs-button-4 call-now">Call Now</a>
         </div>
         <div class="cs-ul-wrapper">
-            <span class="cs-header">Services</span>
+            <span class="cs-header">Our Services</span>
             <ul class="cs-ul">
-                <li class="cs-li"><a class="cs-link" href="/dnj-electrical-solutions/services/outlet-repair/">Outlet repair</a></li>
-                <li class="cs-li"><a class="cs-link" href="/dnj-electrical-solutions/services/electrical-wiring-repair/">Electrical wiring repair</a></li>
-                <li class="cs-li"><a class="cs-link" href="/dnj-electrical-solutions/services/panel-and-meter-work/">Panel and meter work</a></li>
-                <li class="cs-li"><a class="cs-link" href="/dnj-electrical-solutions/services/commercial-electrical/">Commercial electrical</a></li>
-            </ul>
-            <span class="cs-header cs-header-2">Pages</span>
-            <ul class="cs-ul">
-                <li class="cs-li"><a class="cs-link" href="/dnj-electrical-solutions/">Home</a></li>
-                <li class="cs-li"><a class="cs-link" href="/dnj-electrical-solutions/services/">All services</a></li>
-                <li class="cs-li"><a class="cs-link" href="/dnj-electrical-solutions/reviews/">Reviews</a></li>
-                <li class="cs-li"><a class="cs-link" href="/dnj-electrical-solutions/gallery/">Gallery</a></li>
-                <li class="cs-li"><a class="cs-link" href="/dnj-electrical-solutions/contact/">Contact</a></li>
+                <li class="cs-li">
+                    <a class="cs-link" href="/dnj-electrical-solutions/services/outlet-repair/">Outlet repair</a>
+                </li>
+                <li class="cs-li">
+                    <a class="cs-link" href="/dnj-electrical-solutions/services/electrical-wiring-repair/">Electrical wiring repair</a>
+                </li>
+                <li class="cs-li">
+                    <a class="cs-link" href="/dnj-electrical-solutions/services/panel-and-meter-work/">Panel and meter work</a>
+                </li>
+                <li class="cs-li">
+                    <a class="cs-link" href="/dnj-electrical-solutions/services/commercial-electrical/">Commercial electrical</a>
+                </li>
             </ul>
         </div>
-        <div class="cs-hours">
-            <span class="cs-header">Hours</span>
-            <table class="cs-table"><tbody><tr><th scope="row">Monday</th><td>Open 24 hours</td></tr><tr><th scope="row">Tuesday</th><td>Open 24 hours</td></tr><tr><th scope="row">Wednesday</th><td>Open 24 hours</td></tr><tr><th scope="row">Thursday</th><td>Open 24 hours</td></tr><tr><th scope="row">Friday</th><td>Open 24 hours</td></tr><tr><th scope="row">Saturday</th><td>Open 24 hours</td></tr><tr><th scope="row">Sunday</th><td>Open 24 hours</td></tr></tbody></table>
+        <div class="cs-ul-wrapper">
+            <span class="cs-header">Useful Links</span>
+            <ul class="cs-ul">
+                <li class="cs-li">
+                    <a class="cs-link" href="/dnj-electrical-solutions/">Home</a>
+                </li>
+                <li class="cs-li">
+                    <a class="cs-link" href="/dnj-electrical-solutions/services/">All services</a>
+                </li>
+                <li class="cs-li">
+                    <a class="cs-link" href="/dnj-electrical-solutions/reviews/">Reviews</a>
+                </li>
+                <li class="cs-li">
+                    <a class="cs-link" href="/dnj-electrical-solutions/gallery/">Gallery</a>
+                </li>
+                <li class="cs-li">
+                    <a class="cs-link" href="/dnj-electrical-solutions/contact/">Contact</a>
+                </li>
+            </ul>
         </div>
+        <table class="cs-table">
+            <caption class="cs-header">Hours</caption>
+            <tbody>
+                <tr>
+                    <th scope="row">Monday</th>
+                    <td>Open 24 hours</td>
+                </tr>
+                <tr>
+                    <th scope="row">Tuesday</th>
+                    <td>Open 24 hours</td>
+                </tr>
+                <tr>
+                    <th scope="row">Wednesday</th>
+                    <td>Open 24 hours</td>
+                </tr>
+                <tr>
+                    <th scope="row">Thursday</th>
+                    <td>Open 24 hours</td>
+                </tr>
+                <tr>
+                    <th scope="row">Friday</th>
+                    <td>Open 24 hours</td>
+                </tr>
+                <tr>
+                    <th scope="row">Saturday</th>
+                    <td>Open 24 hours</td>
+                </tr>
+                <tr>
+                    <th scope="row">Sunday</th>
+                    <td>Open 24 hours</td>
+                </tr>
+            </tbody>
+        </table>
     </div>
     <div class="cs-bottom">
-        <div class="cs-container cs-bottom-row">
-            <span class="cs-copyright">&copy; 2026 DNJ Electrical Solutions</span>
-            <span class="cs-copyright">Website by Critchfield Systems</span>
+        <span class="cs-credit">
+            © Copyright 2026 - <a href="/dnj-electrical-solutions/" class="cs-credit-link">DNJ Electrical Solutions</a>
+        </span>
+        <div class="cs-bottom-links">
+            <span class="cs-bottom-link">Website by Critchfield Systems</span>
         </div>
     </div>
 </footer>
