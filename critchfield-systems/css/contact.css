@@ -574,13 +574,52 @@
 #hero-493 .cs-text a { color: #fff; font-weight: 700; }
 
 /* contact cards */
-#contact-strip-324 { background-color: var(--ice); }
-#contact-strip-324 .cs-item { box-shadow: 0 1rem 2rem -1rem rgba(11, 35, 80, .3); }
-#contact-strip-324 .cs-header { color: var(--primary); font-weight: 700; }
-#contact-strip-324 .cs-link { color: var(--headerColor); font-weight: 600; overflow-wrap: anywhere; }
-#contact-strip-324 .cs-flex-group { min-width: 0; }
-#contact-strip-324 .cs-hours { color: var(--bodyTextColor); }
-#contact-strip-324 .cs-icon { width: 2.25rem; height: auto; }
+#contact-strip-324 { background-color: var(--ice); padding: clamp(2.5rem, 7vw, 5rem) 1rem; }
+#contact-strip-324 .cs-stat-group { max-width: 30rem; gap: 1rem; align-items: stretch; }
+#contact-strip-324 .cs-item {
+    width: 100%;
+    padding: 1.25rem;
+    gap: 1rem;
+    align-items: center;
+    background: #fff;
+    border: 1px solid rgba(11, 35, 80, .08);
+    border-radius: 1rem;
+    box-shadow: 0 .75rem 1.75rem -1rem rgba(11, 35, 80, .35);
+}
+#contact-strip-324 .cs-picture {
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: 0;
+    border: 0;
+    border-radius: .875rem;
+    background: linear-gradient(145deg, rgba(0, 112, 211, .12), rgba(34, 195, 255, .18));
+}
+#contact-strip-324 .cs-item:hover .cs-picture { background: rgba(0, 112, 211, .16); box-shadow: none; transform: none; }
+#contact-strip-324 .cs-icon { width: 1.625rem; height: 1.625rem; }
+#contact-strip-324 .cs-flex-group { min-width: 0; flex: 1; align-items: flex-start; gap: .25rem; }
+#contact-strip-324 .cs-header {
+    margin: 0 0 .125rem;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+#contact-strip-324 .cs-link,
+#contact-strip-324 .cs-hours {
+    font-size: .9375rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+#contact-strip-324 .cs-link { color: var(--headerColor); font-weight: 700; }
+#contact-strip-324 .cs-hours { color: var(--bodyTextColor); font-weight: 500; }
+@media only screen and (min-width: 40.625rem) {
+    #contact-strip-324 .cs-stat-group { flex-direction: column; flex-wrap: nowrap; row-gap: 1rem; }
+}
+@media only screen and (min-width: 64rem) {
+    #contact-strip-324 .cs-stat-group { max-width: 80rem; flex-direction: row; gap: 1.25rem; }
+    #contact-strip-324 .cs-item { flex: 1 1 0; width: auto; }
+}
 /* what happens next - blue band (10% accent used as a single band) */
 #process-687 { background-color: var(--primary); }
 #process-687 .cs-topper { color: #fff; opacity: .9; }
