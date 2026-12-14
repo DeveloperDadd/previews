@@ -2489,7 +2489,7 @@ h1,h2,h3,h4,p,a,span,li,button,td,th,caption{font-family:inherit}
 /* Footer: toppers sit on the dark footer, so they use the light text colour */
 #cs-footer-1782 .cs-topper{color:#c9ccd1}
 #cs-footer-1782 .cs-logo-group .call-now{margin-top:1.5rem}
-#cs-footer-1782 .cs-table caption{text-align:left;padding:0 0 .75rem;color:#fafbfc}
+#cs-footer-1782 .cs-table caption{text-align:left;padding:1.25rem 1.5rem .75rem;color:#fafbfc}
 
 /* elements-1792 is a content block; it needs a section around it for padding */
 .content-section{padding:var(--sectionPadding)}
