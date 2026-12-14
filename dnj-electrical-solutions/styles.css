@@ -2505,3 +2505,20 @@ h1,h2,h3,h4,p,a,span,li,button,td,th,caption{font-family:inherit}
   #cs-navigation .cs-logo,#cs-navigation .cs-logo img{height:1.7rem !important}
   #cs-navigation .cs-nav-button{padding:0 .75rem;font-size:.85rem}
 }
+
+/* Service page reviews: centered and wider than the three-up home page cards */
+@media only screen and (min-width: 48rem) {
+  #reviews-2248.svc-reviews .cs-card-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  #reviews-2248.svc-reviews .cs-item {
+    box-sizing: border-box;
+    flex: 1 1 22rem;
+    max-width: 36rem;
+  }
+  #reviews-2248.svc-reviews .cs-item:only-child {
+    max-width: 46rem;
+  }
+}
