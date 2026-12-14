@@ -2522,3 +2522,10 @@ h1,h2,h3,h4,p,a,span,li,button,td,th,caption{font-family:inherit}
     max-width: 46rem;
   }
 }
+
+/* Contact details: three columns (not four), centered across the page */
+#locations-1697 .cs-item{align-items:center;text-align:center}
+#locations-1697 .cs-link{justify-content:center}
+@media only screen and (min-width: 48rem) {
+  #locations-1697 .cs-item{grid-column:span 4}
+}
