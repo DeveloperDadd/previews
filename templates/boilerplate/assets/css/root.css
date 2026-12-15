@@ -1,0 +1,92 @@
+/*
+ * ROOT STYLES: loaded on every page.
+ * Colors and fonts are set from site-config.js; the values here are fallbacks.
+ * Paste shared stitches (navigation, footer) at the bottom of this file.
+ */
+
+:root {
+  /* Brand colors (CodeStitch names, overwritten by site-config.js) */
+  --primary: #1a5fb4;
+  --primaryLight: #3584e4;
+  --secondary: #f6d32d;
+  --secondaryLight: #f9e27a;
+  --headerColor: #1a1a1a;
+  --bodyTextColor: #4e4b66;
+  --bodyTextColorWhite: #fafbfc;
+
+  /* Fonts (overwritten by site-config.js) */
+  --headingFont: "Roboto", sans-serif;
+  --bodyFont: "Roboto", sans-serif;
+
+  /* CodeStitch sizing */
+  --topperFontSize: clamp(0.8125rem, 1.6vw, 1rem);
+  --headerFontSize: clamp(1.9375rem, 3.9vw, 3.0625rem);
+  --bodyFontSize: 1rem;
+  --sectionPadding: clamp(3.75rem, 7.82vw, 6.25rem) 1rem;
+}
+
+/* Hides {{tokens}} until site.js fills them in */
+html.site-loading body {
+  visibility: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--bodyFont);
+  font-size: 100%;
+  color: var(--bodyTextColor);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--headingFont);
+  color: var(--headerColor);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10000;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: #000;
+}
+
+/* =========================================
+   NAVIGATION: paste your nav stitch CSS here
+   ========================================= */
+
+
+/* =========================================
+   FOOTER: paste your footer stitch CSS here
+   ========================================= */
+
