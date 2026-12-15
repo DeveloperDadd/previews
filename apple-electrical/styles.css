@@ -6,3 +6,5 @@
 .proj-grid .t2{grid-row:span 2}
 @media (min-width:860px){.proj-grid{grid-template-areas:none;grid-auto-rows:240px}.proj-grid .meter,.proj-grid .hood,.proj-grid .brick,.proj-grid .stone{grid-area:auto}.proj-grid .w2{grid-column:span 2}.proj-grid .t2{grid-row:span 2}}
 img[src*="service-trucks"]{object-position:60% 60%}
+.owner-photo .owner-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+img[src*="meter-and-disconnect"]{object-position:50% 34%}
